@@ -2,7 +2,7 @@ import os
 import time
 import urllib.parse
 from datetime import datetime
-
+import json
 import pandas as pd
 from nsepython import nsefetch
 
@@ -67,6 +67,8 @@ def update_master(symbols, batch_size=10):
 
     if new_rows:
         df_new = pd.DataFrame(new_rows)
+        # print("\nJSON data being written to MASTER:")
+        # print(json.dumps(new_rows, indent=4))
         df_master = pd.concat([df_master, df_new], ignore_index=True)
         df_master.to_csv(MASTER_FILE, index=False)
 
@@ -106,6 +108,8 @@ def append_history(df_index):
     else:
         df_final = df_prices
 
+    print("\nJSON data being appended to HISTORY:")
+    print(df_prices.to_json(orient="records", indent=4))
     df_final.to_csv(HISTORY_FILE, index=False)
 
     print("Saved history:", os.path.abspath(HISTORY_FILE))
